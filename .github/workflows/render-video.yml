@@ -3,6 +3,16 @@ name: Render HJF Song Video
 on:
   workflow_dispatch:
     inputs:
+      song:
+        description: "Song folder slug under songs/"
+        required: true
+        type: string
+        default: "ka-jahan-rapasi-ghwari"
+      composition_id:
+        description: "Remotion Composition ID (in visuals/src/Root.tsx)"
+        required: true
+        type: string
+        default: "KaJahanRapasiGhwari"
       quality:
         description: "Output video resolution"
         required: true
@@ -36,18 +46,21 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-          cache-dependency-path: "visuals/package-lock.json"
+          cache-dependency-path: "songs/${{ inputs.song }}/visuals/package-lock.json"
 
       - name: Install Remotion dependencies
-        working-directory: visuals
+        working-directory: songs/${{ inputs.song }}/visuals
         run: npm ci
 
+      - name: Sync shared assets & song audio
+        run: bash scripts/sync-song-assets.sh "${{ inputs.song }}"
+
       - name: Install Chrome Headless Shell
-        working-directory: visuals
+        working-directory: songs/${{ inputs.song }}/visuals
         run: npx remotion browser ensure
 
       - name: Render video-only chunk
-        working-directory: visuals
+        working-directory: songs/${{ inputs.song }}/visuals
         run: |
           if [ "${{ inputs.quality }}" = "720p" ]; then
             SCALE="0.6666666666666667"
@@ -59,7 +72,7 @@ jobs:
             PRESET="medium"
           fi
           mkdir -p ../chunks
-          npx remotion render src/index.ts KaJahanRapasiGhwari ../chunks/chunk_${{ matrix.chunk.id }}.mp4 \
+          npx remotion render src/index.ts "${{ inputs.composition_id }}" "../chunks/chunk_${{ matrix.chunk.id }}.mp4" \
             --frames=${{ matrix.chunk.frames }} \
             --scale="$SCALE" \
             --codec=h264 \
@@ -73,11 +86,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.chunk.id }}
-          path: chunks/chunk_${{ matrix.chunk.id }}.mp4
+          path: songs/${{ inputs.song }}/chunks/chunk_${{ matrix.chunk.id }}.mp4
           retention-days: 1
 
   merge:
-    name: Merge chunks & mux 14MB enhanced audio
+    name: Merge chunks & mux enhanced audio
     needs: render-chunk
     runs-on: ubuntu-latest
 
@@ -101,7 +114,8 @@ jobs:
 
       - name: Concatenate chunks & mux song.mp3
         run: |
-          mkdir -p exports
+          OUT_DIR="songs/${{ inputs.song }}/exports"
+          mkdir -p "$OUT_DIR"
           cat <<'EOF' > chunks/list.txt
           file 'chunk_0.mp4'
           file 'chunk_1.mp4'
@@ -111,10 +125,15 @@ jobs:
           file 'chunk_5.mp4'
           EOF
 
-          OUT="exports/ka_jahan_rapasi_gori_${{ inputs.quality }}.mp4"
+          AUDIO="$(find "songs/${{ inputs.song }}/audio/enhanced" -maxdepth 1 -type f -name '*.mp3' | sort | head -n 1)"
+          if [ -z "$AUDIO" ]; then
+            echo "Error: No enhanced MP3 found in songs/${{ inputs.song }}/audio/enhanced/" >&2
+            exit 1
+          fi
+          OUT="${OUT_DIR}/${{ inputs.song }}_${{ inputs.quality }}.mp4"
           ffmpeg -y \
             -f concat -safe 0 -i chunks/list.txt \
-            -i visuals/public/audio/song.mp3 \
+            -i "$AUDIO" \
             -map 0:v:0 -map 1:a:0 \
             -c:v copy \
             -c:a aac -b:a 320k -ar 44100 \
@@ -128,6 +147,6 @@ jobs:
       - name: Upload final video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ka_jahan_rapasi_gori_${{ inputs.quality }}
-          path: exports/ka_jahan_rapasi_gori_${{ inputs.quality }}.mp4
+          name: ${{ inputs.song }}_${{ inputs.quality }}
+          path: songs/${{ inputs.song }}/exports/${{ inputs.song }}_${{ inputs.quality }}.mp4
           retention-days: 14
