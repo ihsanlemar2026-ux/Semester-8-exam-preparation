@@ -36,13 +36,19 @@ rm -f "$PUBLIC_DIR"/fonts/*.ttf
 cp -f "$REPO_ROOT"/shared/fonts/core/*.ttf "$PUBLIC_DIR/fonts/"
 
 # 2. Standardized white-background video corner badge + shared images
-rm -f "$PUBLIC_DIR"/images/*.png
+rm -f "$PUBLIC_DIR"/images/*.png "$PUBLIC_DIR"/images/*.jpg "$PUBLIC_DIR"/images/*.jpeg
 cp -f "$REPO_ROOT/shared/branding/logo-badge.png" "$PUBLIC_DIR/images/logo.png"
 for img in singer.png instruments.png bg_twilight.png bg_twilight_blurred.png grain.png; do
   if [ -f "$REPO_ROOT/shared/images/$img" ]; then
     cp -f "$REPO_ROOT/shared/images/$img" "$PUBLIC_DIR/images/$img"
   fi
 done
+
+# 2b. Optional song-specific thumbnail base artwork
+THUMB_SRC="$(find "$SONG_DIR/thumbnail" -maxdepth 1 -type f \( -name 'base_artwork.jpg' -o -name 'base_artwork.jpeg' -o -name 'base_artwork.png' \) | sort | head -n 1 || true)"
+if [ -n "$THUMB_SRC" ]; then
+  cp -f "$THUMB_SRC" "$PUBLIC_DIR/images/thumbnail_bg.jpg"
+fi
 
 # 3. Song's enhanced MP3 (first match in songs/<song>/audio/enhanced/*.mp3)
 MP3_SOURCE="$(find "$SONG_DIR/audio/enhanced" -maxdepth 1 -type f -name '*.mp3' | sort | head -n 1 || true)"

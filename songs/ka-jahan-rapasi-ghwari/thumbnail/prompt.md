@@ -4,7 +4,7 @@
 
 1. **Midnight Nostalgia Portrait (Recommended — Best Brand Match)**
    - **Layout:** Right-side close-up of Hakim Jan Faryadi (from `shared/images/singer.png`) gazing solemnly toward the left with warm antique-gold rim light tracing his cheek and shoulder. Deep midnight-navy twilight mountains (`#04111E` → `#0E233A`) with subtle starry sky, drifting golden bokeh embers, and a soft warm horizon glow behind the left side.
-   - **Left focal area:** Oversized glowing antique-gold title **`که جهان راپسې غواړې`** (`BahijZar-Bold.ttf`) with high contrast over dark navy mist, plus a small clean subtitle pill underneath (`حکیم جان فریادي • نوې رغول شوې غزل` or `Restored Classic Ghazal`).
+   - **Left focal area:** Oversized glowing antique-gold title **`که جهان راپسې غواړې`** (`BahijZar-Bold.ttf`) with high contrast over dark navy mist, plus a small clean subtitle pill underneath (`حکیم جان فریادي • نوی رغول شوی غزل` or `Restored Classic Ghazal`).
    - **Top-right corner:** Exact official white-background logo badge (`shared/branding/logo-badge.png`) matching the video itself for instant channel recognition.
 
 2. **Emotional Split-Mood / Memory Silhouette**

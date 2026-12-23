@@ -11,6 +11,7 @@
     "render:270p": "npm run sync && remotion render src/index.ts KaJahanRapasiGhwari ../exports/ka_jahan_rapasi_gori_270p_preview.mp4 --scale=0.25 --codec=h264 --crf=29 --x264-preset=ultrafast --jpeg-quality=70 --audio-codec=aac --audio-bitrate=96k --pixel-format=yuv420p",
     "render:360p": "npm run sync && remotion render src/index.ts KaJahanRapasiGhwari ../exports/ka_jahan_rapasi_gori_360p_preview.mp4 --scale=0.3333333333333333 --codec=h264 --crf=28 --x264-preset=veryfast --audio-codec=aac --audio-bitrate=128k --pixel-format=yuv420p",
     "render:1080p": "npm run sync && remotion render src/index.ts KaJahanRapasiGhwari ../exports/ka_jahan_rapasi_gori_1080p.mp4 --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=320k --pixel-format=yuv420p",
+    "render:thumbnail": "npm run sync && remotion still src/index.ts YouTubeThumbnail ../thumbnail/thumbnail_1080p.png",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
