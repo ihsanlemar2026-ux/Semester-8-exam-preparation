@@ -1,0 +1,133 @@
+name: Render HJF Song Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Output video resolution"
+        required: true
+        type: choice
+        default: "1080p"
+        options:
+          - "1080p"
+          - "720p"
+
+jobs:
+  render-chunk:
+    name: Render chunk ${{ matrix.chunk.id }} (${{ matrix.chunk.frames }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk:
+          - { id: "0", frames: "0-1800" }
+          - { id: "1", frames: "1801-3601" }
+          - { id: "2", frames: "3602-5402" }
+          - { id: "3", frames: "5403-7203" }
+          - { id: "4", frames: "7204-9004" }
+          - { id: "5", frames: "9005-10803" }
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "visuals/package-lock.json"
+
+      - name: Install Remotion dependencies
+        working-directory: visuals
+        run: npm ci
+
+      - name: Install Chrome Headless Shell
+        working-directory: visuals
+        run: npx remotion browser ensure
+
+      - name: Render video-only chunk
+        working-directory: visuals
+        run: |
+          if [ "${{ inputs.quality }}" = "720p" ]; then
+            SCALE="0.6666666666666667"
+            CRF="20"
+            PRESET="veryfast"
+          else
+            SCALE="1"
+            CRF="18"
+            PRESET="medium"
+          fi
+          mkdir -p ../chunks
+          npx remotion render src/index.ts KaJahanRapasiGhwari ../chunks/chunk_${{ matrix.chunk.id }}.mp4 \
+            --frames=${{ matrix.chunk.frames }} \
+            --scale="$SCALE" \
+            --codec=h264 \
+            --crf="$CRF" \
+            --x264-preset="$PRESET" \
+            --pixel-format=yuv420p \
+            --concurrency=4 \
+            --muted
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.id }}
+          path: chunks/chunk_${{ matrix.chunk.id }}.mp4
+          retention-days: 1
+
+  merge:
+    name: Merge chunks & mux 14MB enhanced audio
+    needs: render-chunk
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all video chunks
+        uses: actions/download-artifact@v4
+        with:
+          path: chunks
+          pattern: chunk-*
+          merge-multiple: true
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Concatenate chunks & mux song.mp3
+        run: |
+          mkdir -p exports
+          cat <<'EOF' > chunks/list.txt
+          file 'chunk_0.mp4'
+          file 'chunk_1.mp4'
+          file 'chunk_2.mp4'
+          file 'chunk_3.mp4'
+          file 'chunk_4.mp4'
+          file 'chunk_5.mp4'
+          EOF
+
+          OUT="exports/ka_jahan_rapasi_gori_${{ inputs.quality }}.mp4"
+          ffmpeg -y \
+            -f concat -safe 0 -i chunks/list.txt \
+            -i visuals/public/audio/song.mp3 \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy \
+            -c:a aac -b:a 320k -ar 44100 \
+            -movflags +faststart \
+            -shortest \
+            "$OUT"
+
+          ls -lh "$OUT"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$OUT"
+
+      - name: Upload final video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ka_jahan_rapasi_gori_${{ inputs.quality }}
+          path: exports/ka_jahan_rapasi_gori_${{ inputs.quality }}.mp4
+          retention-days: 14

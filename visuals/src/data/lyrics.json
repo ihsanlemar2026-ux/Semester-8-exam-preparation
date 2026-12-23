@@ -1,0 +1,345 @@
+{
+  "title": "Ka Jahan Rapasi Ghwari",
+  "artist": "Hakim Jan Faryadi",
+  "audio_duration_sec": 360.11,
+  "audio_enhanced_wav": "audio/enhanced/ka_jahan_rapasi_gori_enhanced.wav",
+  "audio_enhanced_mp3": "audio/enhanced/ka_jahan_rapasi_gori_enhanced.mp3",
+  "unsung_couplets_from_lyric_txt": [
+    "د نیمګړې دنیا شپې به شي تمامې — غم مرغان به کوې غاړې زه به نه وم",
+    "بس د خاورو یو انبار به مې نښان وي — پرې جنډې به وي ولاړې زه به نه وم"
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 6.65,
+      "duration": 6.65,
+      "section": "matla",
+      "role": "lead",
+      "text": "بیا به ته راپسې ژاړې زه به نه وم"
+    },
+    {
+      "index": 2,
+      "start": 6.75,
+      "end": 12.6,
+      "duration": 5.85,
+      "section": "matla",
+      "role": "lead",
+      "text": "که جهان راپسې غواړې زه به نه وم"
+    },
+    {
+      "index": 3,
+      "start": 12.8,
+      "end": 20.1,
+      "duration": 7.3,
+      "section": "matla",
+      "role": "lead",
+      "text": "بیا به ته راپسې ژاړې زه به نه وم"
+    },
+    {
+      "index": 4,
+      "start": 20.2,
+      "end": 26.85,
+      "duration": 6.65,
+      "section": "matla",
+      "role": "lead",
+      "text": "که جهان راپسې غواړې زه به نه وم"
+    },
+    {
+      "index": 5,
+      "start": 27.0,
+      "end": 33.9,
+      "duration": 6.9,
+      "section": "matla",
+      "role": "chorus",
+      "text": "بیا به ته راپسې ژاړې زه به نه وم"
+    },
+    {
+      "index": 6,
+      "start": 34.0,
+      "end": 40.5,
+      "duration": 6.5,
+      "section": "matla",
+      "role": "chorus",
+      "text": "که جهان راپسې غواړې زه به نه وم"
+    },
+    {
+      "index": 7,
+      "start": 69.2,
+      "end": 76.35,
+      "duration": 7.15,
+      "section": "verse_2",
+      "role": "lead",
+      "text": "لیونی به شم اخیر له ډیره غمه",
+      "note": "Sung as 'لیونی به شې اخیر له ډیره غمه'"
+    },
+    {
+      "index": 8,
+      "start": 76.45,
+      "end": 83.4,
+      "duration": 6.95,
+      "section": "verse_2",
+      "role": "lead",
+      "text": "لیونی به شم اخیر له ډیره غمه",
+      "note": "Sung as 'لیونی به شې اخیر له ډیره غمه'"
+    },
+    {
+      "index": 9,
+      "start": 83.55,
+      "end": 90.65,
+      "duration": 7.1,
+      "section": "verse_2",
+      "role": "chorus",
+      "text": "لیونی به شم اخیر له ډیره غمه",
+      "note": "Sung as 'لیونی به شې اخیر له ډیره غمه'"
+    },
+    {
+      "index": 10,
+      "start": 90.8,
+      "end": 97.5,
+      "duration": 6.7,
+      "section": "verse_2",
+      "role": "chorus",
+      "text": "لیونی به شم اخیر له ډیره غمه",
+      "note": "Sung as 'لیونی به شې اخیر له ډیره غمه'"
+    },
+    {
+      "index": 11,
+      "start": 97.75,
+      "end": 104.35,
+      "duration": 6.6,
+      "section": "verse_2",
+      "role": "lead",
+      "text": "لټوې به ځمکې شاړې زه به نه وم"
+    },
+    {
+      "index": 12,
+      "start": 104.5,
+      "end": 111.75,
+      "duration": 7.25,
+      "section": "verse_2",
+      "role": "lead",
+      "text": "لټوې به ځمکې شاړې زه به نه وم"
+    },
+    {
+      "index": 13,
+      "start": 112.4,
+      "end": 118.9,
+      "duration": 6.5,
+      "section": "refrain_2",
+      "role": "lead",
+      "text": "که جهان راپسې غواړې زه به نه وم"
+    },
+    {
+      "index": 14,
+      "start": 119.0,
+      "end": 126.4,
+      "duration": 7.4,
+      "section": "refrain_2",
+      "role": "lead",
+      "text": "بیا به ته راپسې ژاړې زه به نه وم"
+    },
+    {
+      "index": 15,
+      "start": 126.55,
+      "end": 132.9,
+      "duration": 6.35,
+      "section": "refrain_2",
+      "role": "lead",
+      "text": "که جهان راپسې غواړې زه به نه وم"
+    },
+    {
+      "index": 16,
+      "start": 133.1,
+      "end": 140.4,
+      "duration": 7.3,
+      "section": "refrain_2",
+      "role": "chorus",
+      "text": "بیا به ته راپسې ژاړې زه به نه وم"
+    },
+    {
+      "index": 17,
+      "start": 140.55,
+      "end": 147.1,
+      "duration": 6.55,
+      "section": "refrain_2",
+      "role": "chorus",
+      "text": "که جهان راپسې غواړې زه به نه وم"
+    },
+    {
+      "index": 18,
+      "start": 171.5,
+      "end": 178.9,
+      "duration": 7.4,
+      "section": "verse_3",
+      "role": "lead",
+      "text": "ای زما د ژوندانه سپینې کوترې",
+      "note": "Sung closer to 'ته/دا زما د ژوندانه سپینې کوترې'"
+    },
+    {
+      "index": 19,
+      "start": 179.0,
+      "end": 185.9,
+      "duration": 6.9,
+      "section": "verse_3",
+      "role": "lead",
+      "text": "ای زما د ژوندانه سپینې کوترې",
+      "note": "Sung closer to 'ته/دا زما د ژوندانه سپینې کوترې'"
+    },
+    {
+      "index": 20,
+      "start": 186.05,
+      "end": 193.1,
+      "duration": 7.05,
+      "section": "verse_3",
+      "role": "chorus",
+      "text": "ای زما د ژوندانه سپینې کوترې",
+      "note": "Sung closer to 'ته/دا زما د ژوندانه سپینې کوترې'"
+    },
+    {
+      "index": 21,
+      "start": 193.25,
+      "end": 199.7,
+      "duration": 6.45,
+      "section": "verse_3",
+      "role": "chorus",
+      "text": "ای زما د ژوندانه سپینې کوترې",
+      "note": "Sung closer to 'ته/دا زما د ژوندانه سپینې کوترې'"
+    },
+    {
+      "index": 22,
+      "start": 199.85,
+      "end": 207.3,
+      "duration": 7.45,
+      "section": "verse_3",
+      "role": "lead",
+      "text": "له دنیا نه به وې لاړې زه به نه وم"
+    },
+    {
+      "index": 23,
+      "start": 207.5,
+      "end": 214.4,
+      "duration": 6.9,
+      "section": "refrain_3",
+      "role": "lead",
+      "text": "که جهان راپسې غواړې زه به نه وم"
+    },
+    {
+      "index": 24,
+      "start": 214.55,
+      "end": 221.7,
+      "duration": 7.15,
+      "section": "refrain_3",
+      "role": "lead",
+      "text": "بیا به ته راپسې ژاړې زه به نه وم"
+    },
+    {
+      "index": 25,
+      "start": 221.85,
+      "end": 227.9,
+      "duration": 6.05,
+      "section": "refrain_3",
+      "role": "lead",
+      "text": "که جهان راپسې غواړې زه به نه وم"
+    },
+    {
+      "index": 26,
+      "start": 228.05,
+      "end": 234.9,
+      "duration": 6.85,
+      "section": "refrain_3",
+      "role": "chorus",
+      "text": "بیا به ته راپسې ژاړې زه به نه وم"
+    },
+    {
+      "index": 27,
+      "start": 235.05,
+      "end": 241.6,
+      "duration": 6.55,
+      "section": "refrain_3",
+      "role": "chorus",
+      "text": "که جهان راپسې غواړې زه به نه وم"
+    },
+    {
+      "index": 28,
+      "start": 282.5,
+      "end": 289.4,
+      "duration": 6.9,
+      "section": "maqta",
+      "role": "lead",
+      "text": "دا داستان د حکیم جان د سوي ژوند ده"
+    },
+    {
+      "index": 29,
+      "start": 289.55,
+      "end": 296.4,
+      "duration": 6.85,
+      "section": "maqta",
+      "role": "lead",
+      "text": "دا داستان د حکیم جان د سوي ژوند ده"
+    },
+    {
+      "index": 30,
+      "start": 296.55,
+      "end": 303.1,
+      "duration": 6.55,
+      "section": "maqta",
+      "role": "chorus",
+      "text": "دا داستان د حکیم جان د سوي ژوند ده"
+    },
+    {
+      "index": 31,
+      "start": 303.25,
+      "end": 309.75,
+      "duration": 6.5,
+      "section": "maqta",
+      "role": "chorus",
+      "text": "دا داستان د حکیم جان د سوي ژوند ده"
+    },
+    {
+      "index": 32,
+      "start": 309.9,
+      "end": 316.85,
+      "duration": 6.95,
+      "section": "maqta",
+      "role": "lead",
+      "text": "ته به یې ستورو ته راسپاړې زه به نه وم"
+    },
+    {
+      "index": 33,
+      "start": 317.0,
+      "end": 324.2,
+      "duration": 7.2,
+      "section": "maqta",
+      "role": "lead",
+      "text": "ته به یې ستورو ته راسپاړې زه به نه وم"
+    },
+    {
+      "index": 34,
+      "start": 324.4,
+      "end": 330.4,
+      "duration": 6.0,
+      "section": "refrain_4",
+      "role": "lead",
+      "text": "که جهان راپسې غواړې زه به نه وم"
+    },
+    {
+      "index": 35,
+      "start": 330.6,
+      "end": 338.1,
+      "duration": 7.5,
+      "section": "refrain_4",
+      "role": "chorus",
+      "text": "بیا به ته راپسې ژاړې زه به نه وم"
+    },
+    {
+      "index": 36,
+      "start": 338.25,
+      "end": 344.6,
+      "duration": 6.35,
+      "section": "refrain_4",
+      "role": "chorus",
+      "text": "که جهان راپسې غواړې زه به نه وم"
+    }
+  ]
+}
